@@ -118,7 +118,7 @@
       .header-logos {
         justify-content: center;
         padding: 6px 14px;
-        width: fit-content; /* FIT DENGAN UKURAN LOGO, BEBAS MELEBAR */
+        width: fit-content;
         margin: 0 auto;
       }
       .header-logos img {
@@ -308,12 +308,31 @@ try {
   }
 } catch (e) {}
 
-function getGrade(percent) {
-  if (percent == 100) return { name: 'SUPER ELITE', cls: 'super elite' };
-  if (percent >= 95) return { name: 'ELITE', cls: 'elite' };
-  if (percent >= 85) return { name: 'GOOD', cls: 'good' };
-  if (percent >= 75) return { name: 'FAIR', cls: 'fair' };
-  return { name: 'LOW', cls: 'low' };
+function getGrade(percent, telat = 0) {
+  const t = Number(telat) || 0;
+  const p = Number(percent) || 0;
+
+  if (t >= 5) return { name: 'LOW', cls: 'low' };
+
+  let level = 0;
+  if (p === 100) level = 4;
+  else if (p >= 95) level = 3;
+  else if (p >= 85) level = 2;
+  else if (p >= 75) level = 1;
+  else level = 0;
+
+  if (t >= 3) level = Math.max(0, level - 2);
+  else if (t >= 1) level = Math.max(0, level - 1);
+
+  const grades = [
+    { name: 'LOW', cls: 'low' },
+    { name: 'FAIR', cls: 'fair' },
+    { name: 'GOOD', cls: 'good' },
+    { name: 'ELITE', cls: 'elite' },
+    { name: 'SUPER ELITE', cls: 'elite' }
+  ];
+
+  return grades[level];
 }
 
 let topPerformers = [];
@@ -366,7 +385,7 @@ function updateLeaderboardView() {
 }
 
 function showLeader(type, student, index, totalCount) {
-  const grade = getGrade(student.persentase);
+  const grade = getGrade(student.persentase, student.telat);
   document.getElementById(type + 'Name').textContent = student.nama;
   document.getElementById(type + 'Prodi').textContent = student.prodi || '-';
   document.getElementById(type + 'Percent').textContent = student.persentase + '%';
@@ -431,7 +450,7 @@ function cari() {
 
       const total = data.hadir + data.izin + data.alpha;
       const persentase = total > 0 ? Math.round((data.hadir / total) * 100) : 0;
-      const grade = getGrade(persentase);
+      const grade = getGrade(persentase, data.telat);
 
       const badge = document.getElementById('hasilGrade');
       badge.textContent = grade.name;
