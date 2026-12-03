@@ -309,6 +309,7 @@ try {
 } catch (e) {}
 
 function getGrade(percent) {
+  if (percent == 100) return { name: 'SUPER ELITE', cls: 'super elite' };
   if (percent >= 95) return { name: 'ELITE', cls: 'elite' };
   if (percent >= 85) return { name: 'GOOD', cls: 'good' };
   if (percent >= 75) return { name: 'FAIR', cls: 'fair' };
