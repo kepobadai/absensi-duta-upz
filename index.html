@@ -15,33 +15,65 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f1f5f9; --surface: #ffffff; --text: #172033; --muted: #64748b;
-      --border: #e2e8f0; --primary: #2563eb; --primary-soft: #eff6ff;
-      --green: #16a34a; --red: #dc2626; --yellow: #d97706; --shadow: 0 8px 30px rgba(15, 23, 42, .06);
+      --bg: #F6EFE7;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF4EC;
+      --text: #3B2618;
+      --muted: #7A5C47;
+      --border: #E4D3C1;
+      --primary: #8B5E3C;
+      --primary-hover: #6F4A2E;
+      --primary-soft: #EFE2D3;
+      --btn-bg: #6F4A2E;
+      --btn-hover: #533620;
+      --header-bg: linear-gradient(135deg, #4E342E 0%, #6D4C41 55%, #8D6E63 100%);
+      --header-sub: #EFE3D5;
+      --hadir: #5C3A21;
+      --izin: #B4691E;
+      --alpha: #A63232;
+      --telat: #C05621;
+      --shadow: 0 8px 30px rgba(78, 52, 46, .08);
     }
     body.dark {
-      --bg: #0f172a; --surface: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
-      --border: #334155; --primary: #60a5fa; --primary-soft: #1e3a5f; --shadow: 0 8px 30px rgba(0, 0, 0, .2);
+      --bg: #1C1410;
+      --surface: #2A1F1A;
+      --surface-soft: #332620;
+      --text: #F5ECE3;
+      --muted: #C8B29F;
+      --border: #4A372D;
+      --primary: #C89D7C;
+      --primary-hover: #D9B496;
+      --primary-soft: #3E2E26;
+      --btn-bg: #8B5E3C;
+      --btn-hover: #A47148;
+      --header-bg: linear-gradient(135deg, #1E140F 0%, #3B261C 100%);
+      --header-sub: #DECBB8;
+      --hadir: #E2C3A3;
+      --izin: #E7AA60;
+      --alpha: #E37E7E;
+      --telat: #E8945F;
+      --shadow: 0 8px 30px rgba(0, 0, 0, .28);
     }
-    body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; transition: .25s; }
-    
+    body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; transition: background .25s, color .25s; }
+
     /* HEADER (DESKTOP DEFAULT) */
-    header { background: #102d50; color: white; padding: 20px 7%; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    header { background: var(--header-bg); color: #FFF9F2; padding: 20px 7%; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; border-bottom: 3px solid #A47551; }
     .header-left { display: flex; align-items: center; gap: 15px; }
-    .header-logos { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.95); padding: 6px 12px; border-radius: 12px; width: fit-content; }
+    .header-logos { display: flex; align-items: center; gap: 10px; background: rgba(255, 250, 244, 0.96); padding: 6px 12px; border-radius: 12px; width: fit-content; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
     .header-logos img { height: 38px; width: auto; object-fit: contain; }
     .header-title h1 { font-size: 20px; letter-spacing: .5px; }
-    .header-title p { color: #cbd5e1; font-size: 13px; margin-top: 4px; }
-    .theme-button { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.2); color: white; padding: 10px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; }
-    
+    .header-title p { color: var(--header-sub); font-size: 13px; margin-top: 4px; }
+    .theme-button { background: rgba(255, 249, 242, .16); border: 1px solid rgba(255, 249, 242, .3); color: #FFF9F2; padding: 10px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; transition: .2s; }
+    .theme-button:hover { background: rgba(255, 249, 242, .26); }
+
     /* LAYOUT UTAMA */
     main { width: 86%; max-width: 1250px; margin: 30px auto; }
     .section-heading { margin-bottom: 18px; }
     .section-heading h2 { font-size: 21px; margin-bottom: 6px; }
     .section-heading p { color: var(--muted); font-size: 13px; }
-    
+
     /* LEADERBOARD */
-    .leaderboard { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+    .leaderboard { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 26px; }
     .leader-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 23px; box-shadow: var(--shadow); min-width: 0; }
     .leader-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
     .leader-label { font-size: 12px; font-weight: bold; letter-spacing: 1px; color: var(--muted); }
@@ -49,57 +81,172 @@
     .leader-name { font-size: 19px; font-weight: bold; overflow-wrap: anywhere; margin-bottom: 6px; }
     .leader-prodi { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
     .leader-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .leader-percent { font-size: 29px; font-weight: bold; }
-    .grade { font-size: 11px; font-weight: bold; padding: 7px 12px; border-radius: 30px; }
-    .elite { background: #dcfce7; color: #15803d; }
-    .good { background: #dbeafe; color: #1d4ed8; }
-    .fair { background: #fef3c7; color: #92400e; }
-    .low { background: #fee2e2; color: #b91c1c; }
+    .leader-percent { font-size: 29px; font-weight: bold; color: var(--hadir); }
+    .grade { font-size: 11px; font-weight: bold; padding: 7px 12px; border-radius: 30px; letter-spacing: .3px; }
+    .super-elite { background: #5C3A21; color: #FDF5EB; }
+    .elite { background: #E9D5C0; color: #4A2E1B; }
+    .good { background: #F4E7DA; color: #6F4A2E; }
+    .fair { background: #FDECD5; color: #8A4B0E; }
+    .low { background: #FBE4E4; color: #8C2323; }
     .leader-counter { color: var(--muted); font-size: 11px; margin-top: 16px; }
-    
+
+    /* KARTU DOWNLOAD REKAP LENGKAP (SEBELUM PENCARIAN) */
+    .rekap-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      padding: 22px 25px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .rekap-info { flex: 1; min-width: 240px; }
+    .rekap-info h2 { font-size: 18px; margin-bottom: 6px; }
+    .rekap-info p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .rekap-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .rekap-button {
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s, transform .1s;
+      white-space: nowrap;
+    }
+    .rekap-button:hover { background: var(--btn-hover); }
+    .rekap-button:active { transform: scale(.98); }
+    .rekap-button:disabled { opacity: .65; cursor: wait; }
+    #rekapAllPesan {
+      display: none;
+      width: 100%;
+      padding: 11px 14px;
+      margin-top: 4px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+
     /* PENCARIAN & STATISTIK */
     .search-card { background: var(--surface); border: 1px solid var(--border); padding: 25px; border-radius: 18px; box-shadow: var(--shadow); margin-bottom: 25px; }
     .search-card h2 { font-size: 19px; margin-bottom: 8px; }
     .search-card p { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
     .search-form { display: flex; gap: 10px; }
-    input { flex: 1; min-width: 0; padding: 14px 15px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 14px; outline: none; }
+    input { flex: 1; min-width: 0; padding: 14px 15px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); color: var(--text); font-size: 14px; outline: none; }
     input:focus { border-color: var(--primary); }
-    .search-button { background: var(--primary); color: white; border: none; border-radius: 10px; padding: 0 23px; font-weight: bold; cursor: pointer; }
+    .search-button { background: var(--btn-bg); color: #FFFFFF; border: none; border-radius: 10px; padding: 0 23px; font-weight: bold; cursor: pointer; transition: background .2s; }
+    .search-button:hover { background: var(--btn-hover); }
     .search-button:disabled { opacity: .6; cursor: wait; }
     #pesan { display: none; padding: 13px; margin-top: 15px; border-radius: 10px; font-size: 13px; background: var(--primary-soft); color: var(--text); }
-    
+
     .result-card { display: none; background: var(--surface); border: 1px solid var(--border); padding: 25px; border-radius: 18px; box-shadow: var(--shadow); margin-bottom: 25px; }
     .result-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
     .result-header h2 { font-size: 20px; margin-bottom: 7px; overflow-wrap: anywhere; }
     .result-header p { color: var(--muted); font-size: 13px; }
-    
+
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 25px; }
-    .stat { background: var(--bg); border: 1px solid var(--border); padding: 17px; border-radius: 13px; }
+    .stat { background: var(--surface-soft); border: 1px solid var(--border); padding: 17px; border-radius: 13px; }
     .stat p { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
     .stat h3 { font-size: 25px; }
-    .stat.hadir h3 { color: var(--green); }
-    .stat.izin h3 { color: var(--yellow); }
-    .stat.alpha h3, .stat.telat h3 { color: var(--red); }
-    
+    .stat.hadir h3 { color: var(--hadir); }
+    .stat.izin h3 { color: var(--izin); }
+    .stat.alpha h3 { color: var(--alpha); }
+    .stat.telat h3 { color: var(--telat); }
+
     .history-title { font-size: 15px; margin: 18px 0 10px 0; }
     .detail-table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 15px; }
     .detail-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .detail-table th, .detail-table td { padding: 10px; border: 1px solid var(--border); text-align: left; }
-    .detail-table th { background: var(--primary-soft); white-space: nowrap; }
+    .detail-table th { background: var(--primary-soft); color: var(--text); white-space: nowrap; }
     .badge-status { padding: 4px 8px; border-radius: 6px; font-weight: bold; font-size: 11px; display: inline-block; }
-    .badge-hadir { background: #dcfce7; color: #15803d; }
-    .badge-alpha { background: #fee2e2; color: #b91c1c; }
-    .badge-izin { background: #fef3c7; color: #92400e; }
-    .badge-telat { background: #ffedd5; color: #c2410c; }
+    .badge-hadir { background: #EFE2D3; color: #4A2E1B; }
+    .badge-alpha { background: #FBE4E4; color: #8C2323; }
+    .badge-izin { background: #FDECD5; color: #8A4B0E; }
+    .badge-telat { background: #FDE8D8; color: #9A3D12; }
     .history-list { padding-left: 22px; color: var(--muted); font-size: 13px; line-height: 2; }
     .empty-history { color: var(--muted); font-size: 13px; }
 
     .action-buttons { display: flex; gap: 12px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
-    .pdf-button { background: #16a34a; color: white; border: none; padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-    .pdf-button:hover { background: #15803d; }
+    .pdf-button { background: var(--btn-bg); color: #FFFFFF; border: none; padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .2s; }
+    .pdf-button:hover { background: var(--btn-hover); }
     .sheet-link { display: inline-block; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: bold; }
     .sheet-link:hover { text-decoration: underline; }
     footer { text-align: center; padding: 25px; color: var(--muted); font-size: 12px; }
+
+    /* STYLE AREA CETAK PDF */
+    #pdfPrintArea {
+      display: none;
+      background: #FFFFFF;
+      color: #3B2618;
+      font-family: Arial, sans-serif;
+      width: 710px;
+      margin: 0 auto;
+    }
+    .pdf-doc { width: 100%; background: #FFFFFF; color: #3B2618; font-size: 10.5px; line-height: 1.4; }
+    .pdf-doc table { width: 100%; border-collapse: collapse; page-break-inside: auto; }
+    .pdf-doc thead { display: table-header-group; }
+    .pdf-doc tr { page-break-inside: avoid; break-inside: avoid; }
+    .pdf-section-break { page-break-before: always; break-before: page; }
+    .pdf-section-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #4E342E;
+      border-bottom: 1.5px solid #C9AD93;
+      padding-bottom: 4px;
+      margin: 14px 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .pdf-kop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px double #5C3A21;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+    .pdf-kop-center { flex: 1; text-align: center; line-height: 1.3; }
+    .pdf-kop-center .yayasan { font-size: 10.5px; font-weight: bold; color: #5C3A21; letter-spacing: .5px; }
+    .pdf-kop-center .kampus { font-size: 14px; font-weight: bold; color: #3B2618; letter-spacing: .4px; }
+    .pdf-kop-center .unit { font-size: 10px; font-weight: bold; color: #6F4A2E; }
+    .pdf-kop-center .sk { font-size: 9px; color: #7A5C47; }
+    .pdf-kop-center .alamat { font-size: 8.5px; color: #7A5C47; }
+    .pdf-kop-logos-right { display: flex; align-items: center; gap: 6px; }
+    .pdf-callout {
+      background: #F7EFE6;
+      border: 1px solid #E4D3C1;
+      border-left: 3.5px solid #8B5E3C;
+      border-radius: 4px;
+      padding: 9px 12px;
+      font-size: 9.5px;
+      color: #4A2E1B;
+      margin-top: 12px;
+      page-break-inside: avoid;
+    }
+    .pdf-date-pill {
+      display: inline-block;
+      background: #F3E8DC;
+      border: 1px solid #DECBB8;
+      color: #5C3A21;
+      border-radius: 4px;
+      padding: 1.5px 5px;
+      font-size: 8.5px;
+      margin: 1px 2px 1px 0;
+      font-weight: bold;
+    }
 
     /* RESPONSIVE DESIGN MOBILE (MAX-WIDTH 768PX) */
     @media (max-width: 768px) {
@@ -121,68 +268,25 @@
         width: fit-content;
         margin: 0 auto;
       }
-      .header-logos img {
-        height: 32px;
-      }
-      .header-title h1 {
-        font-size: 17px;
-      }
-      .header-title p {
-        font-size: 12px;
-      }
-      .theme-button {
-        width: 100%;
-        max-width: 220px;
-        padding: 8px 12px;
-      }
-      main {
-        width: 93%;
-        margin: 18px auto;
-      }
-      .search-card, .result-card, .leader-card {
-        padding: 16px;
-        border-radius: 14px;
-      }
-      .leaderboard {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-      .stat {
-        padding: 12px;
-        text-align: center;
-      }
-      .stat h3 {
-        font-size: 22px;
-      }
-      .search-form {
-        flex-direction: column;
-      }
-      .search-button {
-        width: 100%;
-        padding: 14px;
-      }
-      .result-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-      .action-buttons {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .pdf-button, .sheet-link {
-        width: 100%;
-        text-align: center;
-        justify-content: center;
-        padding: 12px;
-      }
-      .detail-table {
-        min-width: 500px;
-      }
+      .header-logos img { height: 32px; }
+      .header-title h1 { font-size: 17px; }
+      .header-title p { font-size: 12px; }
+      .theme-button { width: 100%; max-width: 220px; padding: 8px 12px; }
+      main { width: 93%; margin: 18px auto; }
+      .search-card, .result-card, .leader-card, .rekap-card { padding: 16px; border-radius: 14px; }
+      .leaderboard { grid-template-columns: 1fr; gap: 14px; }
+      .rekap-card { flex-direction: column; align-items: stretch; gap: 14px; }
+      .rekap-actions { align-items: stretch; }
+      .rekap-button { width: 100%; justify-content: center; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .stat { padding: 12px; text-align: center; }
+      .stat h3 { font-size: 22px; }
+      .search-form { flex-direction: column; }
+      .search-button { width: 100%; padding: 14px; }
+      .result-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .action-buttons { flex-direction: column; align-items: stretch; }
+      .pdf-button, .sheet-link { width: 100%; text-align: center; justify-content: center; padding: 12px; }
+      .detail-table { min-width: 500px; }
     }
   </style>
 </head>
@@ -220,7 +324,7 @@
         <div class="leader-prodi" id="bestProdi">Mohon tunggu</div>
         <div class="leader-bottom">
           <div class="leader-percent" id="bestPercent">--%</div>
-          <span class="grade elite" id="bestGrade">ELITE</span>
+          <span class="grade super-elite" id="bestGrade">SUPER ELITE</span>
         </div>
         <div class="leader-counter" id="bestCounter">Peringkat duta UPZ terbaik</div>
       </div>
@@ -239,6 +343,18 @@
         <div class="leader-counter" id="worstCounter">Peringkat kehadiran terendah</div>
       </div>
     </div>
+  </section>
+
+  <!-- DOWNLOAD REKAP SELURUH DUTA (SEBELUM PENCARIAN) -->
+  <section class="rekap-card">
+    <div class="rekap-info">
+      <h2>Laporan Rekapitulasi Lengkap</h2>
+      <p>Unduh laporan PDF seluruh anggota Duta UPZ (ringkasan eksekutif, tabel presensi per divisi, rekap keterlambatan per nama, dan log harian) langsung dari data spreadsheet terbaru.</p>
+    </div>
+    <div class="rekap-actions">
+      <button class="rekap-button" id="downloadAllBtn" onclick="downloadRekapSemuaPDF()">📄 Download Rekap Seluruh Duta (PDF)</button>
+    </div>
+    <div id="rekapAllPesan"></div>
   </section>
 
   <!-- PENCARIAN -->
@@ -270,7 +386,7 @@
         <div class="stat telat"><p>Terlambat</p><h3 id="telat">0</h3></div>
       </div>
 
-      <h3 class="history-title">📌 Detail Ketidakhadiran (Izin & Alpha per Divisi)</h3>
+      <h3 class="history-title">📌 Detail Ketidakhadiran (Izin &amp; Alpha per Divisi)</h3>
       <div class="detail-table-wrapper" id="detailDivisiContainer"></div>
 
       <h3 class="history-title">⏰ Riwayat Tanggal Keterlambatan</h3>
@@ -284,7 +400,7 @@
   </section>
 
   <!-- AREA WADAH TEMPORER KHUSUS GENERATE PDF -->
-  <div id="pdfPrintArea" style="display: none; background: #ffffff; color: #111827; padding: 20px; font-family: Arial, sans-serif;"></div>
+  <div id="pdfPrintArea"></div>
 </main>
 
 <footer>Sistem Informasi Absensi DUTA UPZ</footer>
@@ -292,7 +408,57 @@
 <script>
 const GAS_API_URL = "https://script.google.com/macros/s/AKfycby3u8afQzMr5IEBjTM7zH46BQePsgKC8Tp-LBL8yWh_OL7cnqnptFqfppwmHDtH7BEq/exec";
 
+const LOGO_UNPAM = "https://lh3.googleusercontent.com/d/1h8U7AUr_d1TPixz-6fq7lMlH-2I9CKke";
+const LOGO_LKK = "https://lh3.googleusercontent.com/d/1LE7jsExbhQkjd_q21b2xjv7-22nxihmo";
+const LOGO_UPZ = "https://lh3.googleusercontent.com/d/1V_SYrPlNseDTrKiX-8E3lpSjdS82JXJw";
+
 let currentStudentData = null;
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatPersenID(val) {
+  if (val === null || val === undefined || isNaN(val)) return '';
+  if (Number(val) === 100) return '100%';
+  return Number(val).toFixed(1).replace('.', ',') + '%';
+}
+
+function formatTanggalSingkat(tgl) {
+  const parts = String(tgl || '').trim().split('/');
+  if (parts.length >= 2) return `${parts[0]}/${parts[1]}`;
+  return tgl;
+}
+
+function formatTanggalIndoRange(tgl) {
+  const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const parts = String(tgl || '').trim().split('/');
+  if (parts.length === 3) {
+    const d = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10) - 1;
+    const y = parts[2];
+    if (!isNaN(d) && bulan[m]) return `${d} ${bulan[m]} ${y}`;
+  }
+  return tgl;
+}
+
+function waitForImages(container, timeoutMs = 6000) {
+  const imgs = Array.from(container.querySelectorAll('img'));
+  if (imgs.length === 0) return Promise.resolve();
+  return Promise.all(imgs.map(img => {
+    if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+    return new Promise(resolve => {
+      const timer = setTimeout(resolve, timeoutMs);
+      img.onload = () => { clearTimeout(timer); resolve(); };
+      img.onerror = () => { clearTimeout(timer); resolve(); };
+    });
+  }));
+}
 
 function toggleTheme() {
   document.body.classList.toggle('dark');
@@ -329,7 +495,7 @@ function getGrade(percent, telat = 0) {
     { name: 'FAIR', cls: 'fair' },
     { name: 'GOOD', cls: 'good' },
     { name: 'ELITE', cls: 'elite' },
-    { name: 'SUPER ELITE', cls: 'elite' }
+    { name: 'SUPER ELITE', cls: 'super-elite' }
   ];
 
   return grades[level];
@@ -396,8 +562,8 @@ function showLeader(type, student, index, totalCount) {
 
   const counter = document.getElementById(type + 'Counter');
   if (type === 'best') {
-    counter.textContent = totalCount > 1 
-      ? 'Mahasiswa Kehadiran 100% (' + (index + 1) + ' dari ' + totalCount + ')' 
+    counter.textContent = totalCount > 1
+      ? 'Mahasiswa Kehadiran 100% (' + (index + 1) + ' dari ' + totalCount + ')'
       : 'Peringkat mahasiswa terbaik';
   } else {
     counter.textContent = totalCount > 1
@@ -410,6 +576,17 @@ function tampilkanPesan(teks) {
   const pesan = document.getElementById('pesan');
   pesan.textContent = teks;
   pesan.style.display = 'block';
+}
+
+function tampilkanPesanRekapAll(teks, show = true) {
+  const el = document.getElementById('rekapAllPesan');
+  if (!show) {
+    el.style.display = 'none';
+    el.textContent = '';
+    return;
+  }
+  el.textContent = teks;
+  el.style.display = 'block';
 }
 
 function cari() {
@@ -479,10 +656,10 @@ function cari() {
           else if (item.status === 'Terlambat') badgeClass = 'badge-telat';
 
           tableHtml += `<tr>
-            <td><strong>${item.divisi}</strong></td>
-            <td>${item.kegiatan}</td>
-            <td>${item.pertemuan}</td>
-            <td><span class="badge-status ${badgeClass}">${item.status}</span></td>
+            <td><strong>${escapeHtml(item.divisi)}</strong></td>
+            <td>${escapeHtml(item.kegiatan)}</td>
+            <td>${escapeHtml(item.pertemuan)}</td>
+            <td><span class="badge-status ${badgeClass}">${escapeHtml(item.status)}</span></td>
           </tr>`;
         });
 
@@ -519,7 +696,421 @@ function cari() {
     });
 }
 
-function downloadPDF() {
+// KOP SURAT BERSAMA UNTUK PDF
+function buildKopSuratHtml() {
+  return `
+    <div class="pdf-kop">
+      <img src="${LOGO_UNPAM}" style="height: 48px; width: auto; object-fit: contain;" crossOrigin="anonymous">
+      <div class="pdf-kop-center">
+        <div class="yayasan">YAYASAN SASMITA JAYA</div>
+        <div class="kampus">UNIVERSITAS PAMULANG</div>
+        <div class="unit">Unit Pengumpul Zakat (UPZ) Lembaga Kajian Keagamaan (LKK)</div>
+        <div class="sk">SK BAZNAS Provinsi No 001 Tahun 2024</div>
+        <div class="alamat">Jl. Surya Kencana No. 1 Pamulang, Kota Tangerang Selatan, Banten 15417</div>
+      </div>
+      <div class="pdf-kop-logos-right">
+        <img src="${LOGO_LKK}" style="height: 44px; width: auto; object-fit: contain;" crossOrigin="anonymous">
+        <img src="${LOGO_UPZ}" style="height: 44px; width: auto; object-fit: contain;" crossOrigin="anonymous">
+      </div>
+    </div>
+  `;
+}
+
+// STAMP FOOTER & NOMOR HALAMAN DI SETIAP HALAMAN PDF
+function stampPdfFooter(pdf, labelKiri) {
+  const totalPages = pdf.internal.getNumberOfPages();
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+  for (let i = 1; i <= totalPages; i++) {
+    pdf.setPage(i);
+    pdf.setDrawColor(217, 197, 178);
+    pdf.setLineWidth(0.25);
+    pdf.line(10, pageHeight - 11, pageWidth - 10, pageHeight - 11);
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(7.5);
+    pdf.setTextColor(122, 92, 71);
+    pdf.text(labelKiri, 10, pageHeight - 6.5);
+    pdf.text(`Halaman ${i} dari ${totalPages}`, pageWidth - 10, pageHeight - 6.5, { align: 'right' });
+  }
+}
+
+// DOWNLOAD PDF REKAP SELURUH DUTA (DATA LIVE DARI SPREADSHEET)
+async function downloadRekapSemuaPDF() {
+  const btn = document.getElementById('downloadAllBtn');
+  const pdfArea = document.getElementById('pdfPrintArea');
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Memproses PDF...';
+  tampilkanPesanRekapAll('Mengambil data terbaru dari spreadsheet...');
+
+  try {
+    const res = await fetch(`${GAS_API_URL}?action=getRekapLengkap`);
+    const data = await res.json();
+
+    if (!data || data.error) {
+      throw new Error(data && data.error ? data.error : 'Respon server tidak valid. Pastikan Kode.gs sudah di-deploy ke versi baru.');
+    }
+
+    const anggota = data.anggota || [];
+    if (anggota.length === 0) {
+      throw new Error('Belum ada data anggota pada sheet absen.');
+    }
+
+    tampilkanPesanRekapAll('Menyusun laporan PDF lengkap...');
+
+    const sesi = data.sesi || { total: 0, zis: 0, kmjd: 0, event: 0, kum: 0 };
+    const maxSesi = sesi.total || 0;
+    const hasKumIzin = Boolean(data.hasKumIzin);
+    const logHarian = data.logHarianTelat || [];
+
+    const rangeTelatSingkat = (data.periodeTelatAwal && data.periodeTelatAkhir)
+      ? `${formatTanggalSingkat(data.periodeTelatAwal)} - ${formatTanggalSingkat(data.periodeTelatAkhir)}`
+      : '-';
+    const rangeTelatPanjang = (data.periodeTelatAwal && data.periodeTelatAkhir)
+      ? `${formatTanggalIndoRange(data.periodeTelatAwal)} hingga ${formatTanggalIndoRange(data.periodeTelatAkhir)}`
+      : 'sesuai data spreadsheet';
+
+    // Klasifikasi kategori A-F secara dinamis
+    const sortByPerforma = (a, b) =>
+      b.hadir - a.hadir || a.alpha - b.alpha || a.izin - b.izin || a.nama.localeCompare(b.nama);
+
+    const katA = [], katB = [], katC = [], katD = [], katE = [], katF = [];
+    anggota.forEach(a => {
+      if (a.isBaru) katF.push(a);
+      else if (a.persentase === 100) katA.push(a);
+      else if (a.hadir === maxSesi - 1 || a.persentase >= 96.5) katB.push(a);
+      else if (a.persentase >= 85) katC.push(a);
+      else if (a.persentase >= 78) katD.push(a);
+      else katE.push(a);
+    });
+
+    [katA, katB, katC, katD, katE, katF].forEach(list => list.sort(sortByPerforma));
+
+    const regulerCount = anggota.length - katF.length;
+    const pctHigh = katB.length > 0 ? formatPersenID(katB[0].persentase) : '-';
+
+    function rangeInfo(list) {
+      if (list.length === 0) return '';
+      const minH = Math.min(...list.map(x => x.hadir));
+      const maxH = Math.max(...list.map(x => x.hadir));
+      const minP = formatPersenID(Math.min(...list.map(x => x.persentase)));
+      const maxP = formatPersenID(Math.max(...list.map(x => x.persentase)));
+      if (minH === maxH) return `${maxH} Hadir / ${maxP}`;
+      return `${minH}-${maxH} Hadir / ${minP} - ${maxP}`;
+    }
+
+    // Ringkasan keterangan nama
+    const daftarKatA = katA.length > 0
+      ? `${katA.map(x => x.nama).join(', ')} (${maxSesi} Hadir, 0 Izin, 0 Alpha).`
+      : 'Belum ada anggota dengan kehadiran 100%.';
+    const daftarKatE = katE.length > 0
+      ? katE.map(x => `${x.nama} (${x.hadir} Hadir / ${formatPersenID(x.persentase)})`).join(', ') + '.'
+      : 'Tidak ada anggota pada kategori ini.';
+    const daftarKatF = katF.length > 0
+      ? katF.map(x => `${x.nama} (${x.hadir} Hadir)`).join(', ') + '.'
+      : 'Tidak ada anggota baru masuk setelah UTS.';
+
+    // Baris Ringkasan Eksekutif
+    let summaryRowsHtml = `
+      <tr>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; font-weight: bold;">Total Anggota Terdata</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; text-align: center; font-weight: bold; color: #5C3A21;">${anggota.length} Orang</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2;">Mencakup anggota reguler (${regulerCount} orang) dan anggota baru masuk setelah UTS (${katF.length} orang).</td>
+      </tr>
+      <tr style="background: #FAF5EF;">
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; font-weight: bold;">Total Sesi Kegiatan Reguler</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; text-align: center; font-weight: bold; color: #5C3A21;">${maxSesi} Sesi</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2;">Terdiri dari ZIS (${sesi.zis} sesi), Kemasjidan (${sesi.kmjd} sesi), Event (${sesi.event} sesi), dan KUM (${sesi.kum} sesi).</td>
+      </tr>
+      <tr>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; font-weight: bold;">Kehadiran 100% Sempurna</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; text-align: center; font-weight: bold; color: #5C3A21;">${katA.length} Orang</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2;">${escapeHtml(daftarKatA)}</td>
+      </tr>
+      <tr style="background: #FAF5EF;">
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; font-weight: bold;">Kehadiran Sangat Tinggi (${Math.max(0, maxSesi - 1)} Hadir)</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; text-align: center; font-weight: bold; color: #5C3A21;">${katB.length} Orang</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2;">Tingkat kehadiran ${pctHigh} dari total ${maxSesi} sesi kegiatan reguler.</td>
+      </tr>
+      <tr>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; font-weight: bold;">Perlu Perhatian (&le; 75% / Alpha Tinggi)</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2; text-align: center; font-weight: bold; color: #A63232;">${katE.length} Orang</td>
+        <td style="padding: 6px 8px; border: 1px solid #D9C5B2;">${escapeHtml(daftarKatE)}</td>
+      </tr>
+    `;
+
+    if (katF.length > 0) {
+      summaryRowsHtml += `
+        <tr style="background: #FAF5EF;">
+          <td style="padding: 6px 8px; border: 1px solid #D9C5B2; font-weight: bold;">Anggota Baru Masuk Setelah UTS</td>
+          <td style="padding: 6px 8px; border: 1px solid #D9C5B2; text-align: center; font-weight: bold; color: #6F4A2E;">${katF.length} Orang</td>
+          <td style="padding: 6px 8px; border: 1px solid #D9C5B2;">${escapeHtml(daftarKatF)}</td>
+        </tr>
+      `;
+    }
+
+    // Section 2: Tabel Rekapitulasi Lengkap per Anggota
+    const totalCols = hasKumIzin ? 14 : 13;
+    const groups = [
+      { title: `A. Kehadiran 100% Sempurna (${maxSesi} Hadir, 0 Izin, 0 Alpha)`, list: katA },
+      { title: `B. Kehadiran Sangat Tinggi (${rangeInfo(katB)})`, list: katB },
+      { title: `C. Kehadiran Baik (${rangeInfo(katC)})`, list: katC },
+      { title: `D. Kehadiran Cukup (${rangeInfo(katD)})`, list: katD },
+      { title: `E. Perlu Perhatian / Evaluasi (Absen ≤ 75% atau Mendekati 75%)`, list: katE },
+      { title: `F. Anggota Baru Masuk Setelah UTS`, list: katF }
+    ];
+
+    let bodyRekapRows = '';
+    groups.forEach(g => {
+      if (g.list.length === 0) return;
+      bodyRekapRows += `
+        <tr>
+          <td colspan="${totalCols}" style="background: #EFE2D3; color: #4A2E1B; font-weight: bold; padding: 5px 6px; border: 1px solid #D5BEA6; font-size: 9px;">
+            ${escapeHtml(g.title)}
+          </td>
+        </tr>
+      `;
+      g.list.forEach((m, idx) => {
+        const bgRow = idx % 2 === 1 ? 'background: #FCF8F3;' : 'background: #FFFFFF;';
+        const persenText = m.isBaru ? '' : formatPersenID(m.persentase);
+        const telatStyle = m.telat >= 5 ? 'color: #B91C1C; font-weight: bold;' : '';
+        const alphaStyle = m.alpha >= 5 ? 'color: #B91C1C; font-weight: bold;' : '';
+        const kumIzinCell = hasKumIzin ? `<td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${m.kumI}</td>` : '';
+        bodyRekapRows += `
+          <tr style="${bgRow}">
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${escapeHtml(m.no || '-')}</td>
+            <td style="padding: 3.5px 4px; border: 1px solid #E2D1BF; font-weight: bold; color: #3B2618;">${escapeHtml(m.nama)}</td>
+            <td style="padding: 3.5px 4px; border: 1px solid #E2D1BF; color: #5C4332;">${escapeHtml(m.prodi || '-')}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${m.zisH}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${m.zisI}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${m.kmjdH}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${m.kmjdI}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${m.eventH}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${m.eventI}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${m.kumH}</td>
+            ${kumIzinCell}
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center; font-weight: bold;">${m.hadir}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center;">${m.izin}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center; ${alphaStyle}">${m.alpha}</td>
+            <td style="padding: 3.5px 4px; border: 1px solid #E2D1BF; text-align: center; font-weight: bold; color: #4A2E1B;">${persenText}</td>
+            <td style="padding: 3.5px 3px; border: 1px solid #E2D1BF; text-align: center; ${telatStyle}">${m.telat}</td>
+          </tr>
+        `;
+      });
+    });
+
+    // Note: Perbaiki kolom Total agar selalu tepat
+    const theadRekap = `
+      <tr style="background: #6F4A2E; color: #FFFFFF; font-size: 8.5px;">
+        <th rowspan="2" style="padding: 4px 3px; border: 1px solid #5C3A21; width: 24px;">No.</th>
+        <th rowspan="2" style="padding: 4px 4px; border: 1px solid #5C3A21; text-align: left; min-width: 118px;">Nama Anggota</th>
+        <th rowspan="2" style="padding: 4px 4px; border: 1px solid #5C3A21; text-align: left; min-width: 96px;">Program Studi</th>
+        <th colspan="2" style="padding: 3px; border: 1px solid #5C3A21;">ZIS</th>
+        <th colspan="2" style="padding: 3px; border: 1px solid #5C3A21;">Kmjd.</th>
+        <th colspan="2" style="padding: 3px; border: 1px solid #5C3A21;">Event</th>
+        <th colspan="${hasKumIzin ? 2 : 1}" style="padding: 3px; border: 1px solid #5C3A21;">KUM</th>
+        <th colspan="3" style="padding: 3px; border: 1px solid #5C3A21;">Total</th>
+        <th rowspan="2" style="padding: 4px 3px; border: 1px solid #5C3A21; width: 39px;">% Hadir</th>
+        <th rowspan="2" style="padding: 4px 3px; border: 1px solid #5C3A21; width: 31px;">Telat</th>
+      </tr>
+      <tr style="background: #8B5E3C; color: #FFFFFF; font-size: 8px;">
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 21px;">H</th>
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 19px;">I</th>
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 21px;">H</th>
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 19px;">I</th>
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 21px;">H</th>
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 19px;">I</th>
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 21px;">H</th>
+        ${hasKumIzin ? '<th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 19px;">I</th>' : ''}
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 23px;">H</th>
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 19px;">I</th>
+        <th style="padding: 2.5px 2px; border: 1px solid #6F4A2E; width: 19px;">A</th>
+      </tr>
+    `;
+    // Hitung ulang colspan baris grup (5 kolom tetap + 2 + 2 + 2 + (1 atau 2) + 3)
+    const exactCols = hasKumIzin ? 16 : 15;
+    bodyRekapRows = bodyRekapRows.replace(new RegExp(`colspan="${totalCols}"`, 'g'), `colspan="${exactCols}"`);
+
+    // Section 3: Rekapitulasi Keterlambatan Per Nama
+    const rekapTelat = anggota
+      .filter(a => a.telat > 0)
+      .sort((a, b) => b.telat - a.telat || a.nama.localeCompare(b.nama));
+
+    let telatNamaRows = '';
+    if (rekapTelat.length > 0) {
+      rekapTelat.forEach((m, idx) => {
+        const bgRow = idx % 2 === 1 ? 'background: #FCF8F3;' : 'background: #FFFFFF;';
+        const pills = (m.tanggalTelat || [])
+          .map(tgl => `<span class="pdf-date-pill">${escapeHtml(formatTanggalSingkat(tgl))}</span>`)
+          .join('');
+        const countStyle = m.telat >= 5 ? 'color: #B91C1C; font-weight: bold;' : 'font-weight: bold; color: #5C3A21;';
+        telatNamaRows += `
+          <tr style="${bgRow}">
+            <td style="padding: 4px 4px; border: 1px solid #D9C5B2; text-align: center;">${idx + 1}</td>
+            <td style="padding: 4px 6px; border: 1px solid #D9C5B2; font-weight: bold;">${escapeHtml(m.nama)}</td>
+            <td style="padding: 4px 5px; border: 1px solid #D9C5B2; text-align: center; ${countStyle}">${m.telat} kali</td>
+            <td style="padding: 4px 6px; border: 1px solid #D9C5B2;">${pills}</td>
+          </tr>
+        `;
+      });
+    } else {
+      telatNamaRows = `
+        <tr>
+          <td colspan="4" style="padding: 10px; border: 1px solid #D9C5B2; text-align: center; color: #7A5C47;">Tidak ada data keterlambatan tercatat.</td>
+        </tr>
+      `;
+    }
+
+    // Section 4: Catatan Tanggal Keterlambatan (Log Harian)
+    let logHarianRows = '';
+    if (logHarian.length > 0) {
+      logHarian.forEach((log, idx) => {
+        const bgRow = idx % 2 === 1 ? 'background: #FCF8F3;' : 'background: #FFFFFF;';
+        const highLate = log.jumlah >= 10;
+        const jmlStyle = highLate ? 'color: #B91C1C; font-weight: bold;' : 'color: #5C3A21; font-weight: bold;';
+        logHarianRows += `
+          <tr style="${bgRow}">
+            <td style="padding: 4.5px 6px; border: 1px solid #D9C5B2; text-align: center; white-space: nowrap;">${escapeHtml(log.tanggal)}</td>
+            <td style="padding: 4.5px 6px; border: 1px solid #D9C5B2; text-align: center; white-space: nowrap; ${jmlStyle}">${log.jumlah} orang</td>
+            <td style="padding: 4.5px 7px; border: 1px solid #D9C5B2;">${escapeHtml((log.namaList || []).join(', '))}</td>
+          </tr>
+        `;
+      });
+    } else {
+      logHarianRows = `
+        <tr>
+          <td colspan="3" style="padding: 10px; border: 1px solid #D9C5B2; text-align: center; color: #7A5C47;">Belum ada catatan harian keterlambatan.</td>
+        </tr>
+      `;
+    }
+
+    pdfArea.innerHTML = `
+      <div class="pdf-doc">
+        <!-- HALAMAN 1: KOP SURAT & RINGKASAN EKSEKUTIF -->
+        ${buildKopSuratHtml()}
+
+        <div style="text-align: center; margin-bottom: 12px;">
+          <h2 style="font-size: 16px; color: #3B2618; margin: 0 0 4px 0;">Laporan Rekapitulasi Absensi &amp; Keterlambatan Duta UPZ</h2>
+          <p style="font-size: 10px; color: #7A5C47; margin: 0;">Periode Rekapitulasi Terakhir: <strong>${escapeHtml(data.periodeTerakhir || '-')}</strong></p>
+        </div>
+
+        <p style="font-size: 10px; color: #4A2E1B; text-align: justify; margin-bottom: 12px; line-height: 1.5;">
+          Laporan ini menyajikan rekapitulasi lengkap tingkat kehadiran dan kedisiplinan waktu Duta Unit Pengumpul Zakat (UPZ) Universitas Pamulang berdasarkan data absensi divisi (ZIS, Kemasjidan, Event, dan KUM) serta catatan tanggal keterlambatan pada periode ${escapeHtml(rangeTelatPanjang)}.
+        </p>
+
+        <h3 class="pdf-section-title">1. Ringkasan Eksekutif &amp; Kategori Sesi</h3>
+        <table style="font-size: 9.5px;">
+          <thead>
+            <tr style="background: #6F4A2E; color: #FFFFFF;">
+              <th style="padding: 6px 8px; border: 1px solid #5C3A21; text-align: left; width: 32%;">Indikator Rekapitulasi</th>
+              <th style="padding: 6px 8px; border: 1px solid #5C3A21; text-align: center; width: 14%;">Jumlah</th>
+              <th style="padding: 6px 8px; border: 1px solid #5C3A21; text-align: left;">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${summaryRowsHtml}
+          </tbody>
+        </table>
+
+        <div class="pdf-callout">
+          <strong>Catatan Pembacaan Data:</strong> Persentase kehadiran dihitung berdasarkan total ${maxSesi} sesi kegiatan reguler (ZIS, Kemasjidan, Event, KUM).${katF.length > 0 ? ` Untuk ${katF.length} anggota yang bergabung setelah Ujian Tengah Semester (${escapeHtml(katF.map(x => x.nama).join(', '))}), jumlah kehadiran tidak disetarakan dengan kuota penuh ${maxSesi} sesi.` : ''} Catatan keterlambatan dicocokkan langsung dari daftar tanggal telat ${escapeHtml(rangeTelatPanjang)}.
+        </div>
+
+        <p style="font-size: 8.5px; color: #7A5C47; margin-top: 12px; text-align: right;">
+          Ditarik otomatis dari spreadsheet pada ${escapeHtml(data.generatedAt || new Date().toLocaleString('id-ID'))} WIB
+        </p>
+
+        <!-- HALAMAN 2+: REKAPITULASI ABSENSI LENGKAP PER ANGGOTA -->
+        <div class="pdf-section-break">
+          <h3 class="pdf-section-title" style="margin-top: 0;">2. Rekapitulasi Absensi Lengkap Per Anggota</h3>
+          <p style="font-size: 9.2px; color: #6F4A2E; margin-bottom: 8px;">
+            Tabel di bawah ini menampilkan rincian kehadiran per divisi beserta total Hadir, Izin, Alpha, persentase kehadiran, dan jumlah keterlambatan untuk seluruh anggota.
+          </p>
+          <table style="font-size: 8.2px;">
+            <thead>${theadRekap}</thead>
+            <tbody>${bodyRekapRows}</tbody>
+          </table>
+        </div>
+
+        <!-- SECTION 3: REKAPITULASI KETERLAMBATAN PER NAMA -->
+        <div class="pdf-section-break">
+          <h3 class="pdf-section-title" style="margin-top: 0;">3. Rekapitulasi Keterlambatan Per Nama (${escapeHtml(rangeTelatSingkat)})</h3>
+          <p style="font-size: 9.2px; color: #6F4A2E; margin-bottom: 8px;">
+            Daftar berikut merangkum seluruh anggota yang tercatat terlambat beserta jumlah dan tanggal keterlambatannya, diurutkan dari frekuensi tertinggi.
+          </p>
+          <table style="font-size: 9px;">
+            <thead>
+              <tr style="background: #6F4A2E; color: #FFFFFF;">
+                <th style="padding: 5px 4px; border: 1px solid #5C3A21; width: 32px;">No.</th>
+                <th style="padding: 5px 6px; border: 1px solid #5C3A21; text-align: left; width: 175px;">Nama Anggota</th>
+                <th style="padding: 5px 5px; border: 1px solid #5C3A21; width: 65px;">Jumlah</th>
+                <th style="padding: 5px 6px; border: 1px solid #5C3A21; text-align: left;">Daftar Tanggal Keterlambatan</th>
+              </tr>
+            </thead>
+            <tbody>${telatNamaRows}</tbody>
+          </table>
+        </div>
+
+        <!-- SECTION 4: CATATAN TANGGAL KETERLAMBATAN (LOG HARIAN) -->
+        <div class="pdf-section-break">
+          <h3 class="pdf-section-title" style="margin-top: 0;">4. Catatan Tanggal Keterlambatan (Log Harian)</h3>
+          <p style="font-size: 9.2px; color: #6F4A2E; margin-bottom: 8px;">
+            Ringkasan jumlah kasus keterlambatan per tanggal pelaksanaan kegiatan selama periode ${escapeHtml(rangeTelatPanjang)}. Baris dengan angka berwarna merah menandakan hari dengan keterlambatan tinggi (&ge; 10 orang).
+          </p>
+          <table style="font-size: 9px;">
+            <thead>
+              <tr style="background: #6F4A2E; color: #FFFFFF;">
+                <th style="padding: 5px 6px; border: 1px solid #5C3A21; width: 92px;">Tanggal</th>
+                <th style="padding: 5px 6px; border: 1px solid #5C3A21; width: 72px;">Jumlah</th>
+                <th style="padding: 5px 7px; border: 1px solid #5C3A21; text-align: left;">Nama Anggota Terlambat</th>
+              </tr>
+            </thead>
+            <tbody>${logHarianRows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    pdfArea.style.display = 'block';
+    await waitForImages(pdfArea);
+
+    const safePeriod = String(data.periodeTerakhir || new Date().toLocaleDateString('id-ID'))
+      .replace(/[^a-zA-Z0-9_-]+/g, '_');
+
+    const opt = {
+      margin: [10, 10, 15, 10],
+      filename: `Laporan_Rekap_Absensi_Duta_UPZ_${safePeriod}.pdf`,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, scrollY: 0, scrollX: 0, windowWidth: 960 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', '.pdf-callout', '.pdf-kop'] }
+    };
+
+    await html2pdf()
+      .set(opt)
+      .from(pdfArea)
+      .toPdf()
+      .get('pdf')
+      .then(pdf => {
+        stampPdfFooter(pdf, 'Rekap Absensi & Keterlambatan Duta UPZ Universitas Pamulang');
+      })
+      .save();
+
+    tampilkanPesanRekapAll('PDF rekap seluruh Duta UPZ berhasil diunduh.');
+    setTimeout(() => tampilkanPesanRekapAll('', false), 4000);
+  } catch (err) {
+    console.error(err);
+    tampilkanPesanRekapAll('Gagal membuat PDF: ' + err.message);
+  } finally {
+    pdfArea.style.display = 'none';
+    pdfArea.innerHTML = '';
+    btn.disabled = false;
+    btn.textContent = '📄 Download Rekap Seluruh Duta (PDF)';
+  }
+}
+
+// DOWNLOAD PDF INDIVIDUAL MAHASISWA (TEMA COKLAT SUSU)
+async function downloadPDF() {
   if (!currentStudentData) return;
 
   const data = currentStudentData;
@@ -528,125 +1119,132 @@ function downloadPDF() {
 
   let fullTableHtml = '';
   if (data.detailDivisi && data.detailDivisi.length > 0) {
-    fullTableHtml = `<table style="width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 11px; background: #ffffff;">
+    fullTableHtml = `<table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10px; background: #FFFFFF;">
       <thead>
-        <tr style="background: #f1f5f9; color: #1e293b;">
-          <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Divisi</th>
-          <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Kegiatan / Sheet</th>
-          <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Pertemuan / Tanggal</th>
-          <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Status</th>
+        <tr style="background: #6F4A2E; color: #FFFFFF;">
+          <th style="padding: 6px; border: 1px solid #5C3A21; text-align: left;">Divisi</th>
+          <th style="padding: 6px; border: 1px solid #5C3A21; text-align: left;">Kegiatan / Sheet</th>
+          <th style="padding: 6px; border: 1px solid #5C3A21; text-align: left;">Pertemuan / Tanggal</th>
+          <th style="padding: 6px; border: 1px solid #5C3A21; text-align: left;">Status</th>
         </tr>
       </thead>
       <tbody>`;
 
-    data.detailDivisi.forEach(item => {
-      let bgStyle = 'background: #dcfce7; color: #15803d;';
-      if (item.status === 'Alpha') bgStyle = 'background: #fee2e2; color: #b91c1c;';
-      else if (item.status === 'Izin') bgStyle = 'background: #fef3c7; color: #92400e;';
-      else if (item.status === 'Terlambat') bgStyle = 'background: #ffedd5; color: #c2410c;';
+    data.detailDivisi.forEach((item, idx) => {
+      const bgRow = idx % 2 === 1 ? 'background: #FCF8F3;' : 'background: #FFFFFF;';
+      let badgeStyle = 'background: #EFE2D3; color: #4A2E1B;';
+      if (item.status === 'Alpha') badgeStyle = 'background: #FBE4E4; color: #8C2323;';
+      else if (item.status === 'Izin') badgeStyle = 'background: #FDECD5; color: #8A4B0E;';
+      else if (item.status === 'Terlambat') badgeStyle = 'background: #FDE8D8; color: #9A3D12;';
 
-      fullTableHtml += `<tr>
-        <td style="padding: 6px; border: 1px solid #cbd5e1;"><strong>${item.divisi}</strong></td>
-        <td style="padding: 6px; border: 1px solid #cbd5e1;">${item.kegiatan}</td>
-        <td style="padding: 6px; border: 1px solid #cbd5e1;">${item.pertemuan}</td>
-        <td style="padding: 6px; border: 1px solid #cbd5e1;"><span style="padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 10px; ${bgStyle}">${item.status}</span></td>
+      fullTableHtml += `<tr style="${bgRow}">
+        <td style="padding: 5px 6px; border: 1px solid #D9C5B2;"><strong>${escapeHtml(item.divisi)}</strong></td>
+        <td style="padding: 5px 6px; border: 1px solid #D9C5B2;">${escapeHtml(item.kegiatan)}</td>
+        <td style="padding: 5px 6px; border: 1px solid #D9C5B2;">${escapeHtml(item.pertemuan)}</td>
+        <td style="padding: 5px 6px; border: 1px solid #D9C5B2;"><span style="padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 9px; ${badgeStyle}">${escapeHtml(item.status)}</span></td>
       </tr>`;
     });
 
     fullTableHtml += `</tbody></table>`;
   } else {
-    fullTableHtml = `<p style="font-size: 12px; color: #64748b;">Belum ada riwayat kegiatan.</p>`;
+    fullTableHtml = `<p style="font-size: 11px; color: #7A5C47;">Belum ada riwayat kegiatan.</p>`;
   }
 
   let telatHtml = '';
   if (data.tanggalTelat && data.tanggalTelat.length > 0) {
-    telatHtml = `<ol style="padding-left: 20px; font-size: 11px; color: #374151; line-height: 1.6;">`;
+    telatHtml = `<ol style="padding-left: 20px; font-size: 10.5px; color: #4A2E1B; line-height: 1.6;">`;
     data.tanggalTelat.forEach(tgl => {
-      telatHtml += `<li>${tgl}</li>`;
+      telatHtml += `<li>${escapeHtml(tgl)}</li>`;
     });
     telatHtml += `</ol>`;
   } else {
-    telatHtml = `<p style="font-size: 12px; color: #64748b;">Tidak ada riwayat keterlambatan.</p>`;
+    telatHtml = `<p style="font-size: 11px; color: #7A5C47;">Tidak ada riwayat keterlambatan.</p>`;
   }
 
   const pdfArea = document.getElementById('pdfPrintArea');
   pdfArea.innerHTML = `
-    <div style="width: 100%; max-width: 700px; margin: 0 auto; background: #ffffff; color: #111827;">
-      <div style="display: flex; align-items: center; justify-content: center; gap: 15px; border-bottom: 2px solid #102d50; padding-bottom: 10px; margin-bottom: 15px;">
-        <img src="https://lh3.googleusercontent.com/d/1h8U7AUr_d1TPixz-6fq7lMlH-2I9CKke" style="height: 48px; width: auto; object-fit: contain;" crossOrigin="anonymous">
-        <img src="https://lh3.googleusercontent.com/d/1LE7jsExbhQkjd_q21b2xjv7-22nxihmo" style="height: 48px; width: auto; object-fit: contain;" crossOrigin="anonymous">
-        <img src="https://lh3.googleusercontent.com/d/1V_SYrPlNseDTrKiX-8E3lpSjdS82JXJw" style="height: 48px; width: auto; object-fit: contain;" crossOrigin="anonymous">
-        <div style="text-align: left; margin-left: 5px;">
-          <h2 style="color: #102d50; margin: 0; font-size: 16px;">UNIVERSITAS PAMULANG - DUTA UPZ</h2>
-          <p style="margin: 2px 0 0 0; font-size: 12px; color: #4b5563;">Laporan Rekapitulasi Presensi Individual Mahasiswa</p>
-        </div>
+    <div class="pdf-doc">
+      ${buildKopSuratHtml()}
+
+      <div style="text-align: center; margin-bottom: 12px;">
+        <h2 style="color: #3B2618; margin: 0; font-size: 15px;">Laporan Rekapitulasi Presensi Individual Duta UPZ</h2>
       </div>
 
-      <table style="width: 100%; margin-bottom: 12px; font-size: 12px; border-collapse: collapse;">
+      <table style="width: 100%; margin-bottom: 12px; font-size: 11px; border-collapse: collapse;">
         <tr>
-          <td style="padding: 3px 0; width: 120px; font-weight: bold;">Nama Mahasiswa</td>
-          <td style="padding: 3px 0;">: ${namaMhs}</td>
+          <td style="padding: 3px 0; width: 120px; font-weight: bold; color: #5C3A21;">Nama Mahasiswa</td>
+          <td style="padding: 3px 0;">: ${escapeHtml(namaMhs)}</td>
         </tr>
         <tr>
-          <td style="padding: 3px 0; font-weight: bold;">Program Studi</td>
-          <td style="padding: 3px 0;">: ${prodiMhs}</td>
+          <td style="padding: 3px 0; font-weight: bold; color: #5C3A21;">Program Studi</td>
+          <td style="padding: 3px 0;">: ${escapeHtml(prodiMhs)}</td>
         </tr>
       </table>
 
       <table style="width: 100%; margin-bottom: 15px; text-align: center; border-collapse: collapse;">
         <tr>
-          <td style="width: 24%; padding: 8px; border: 1px solid #e5e7eb; background: #f0fdf4; border-radius: 4px;">
-            <span style="font-size: 10px; color: #166534; font-weight: bold;">HADIR</span>
-            <div style="font-size: 18px; color: #166534; font-weight: bold; margin-top: 2px;">${data.hadir}</div>
+          <td style="width: 24%; padding: 8px; border: 1px solid #DECBB8; background: #EFE2D3; border-radius: 4px;">
+            <span style="font-size: 9px; color: #5C3A21; font-weight: bold;">HADIR</span>
+            <div style="font-size: 18px; color: #4A2E1B; font-weight: bold; margin-top: 2px;">${data.hadir}</div>
           </td>
           <td style="width: 1.33%;"></td>
-          <td style="width: 24%; padding: 8px; border: 1px solid #e5e7eb; background: #fefce8; border-radius: 4px;">
-            <span style="font-size: 10px; color: #854d0e; font-weight: bold;">IZIN</span>
-            <div style="font-size: 18px; color: #854d0e; font-weight: bold; margin-top: 2px;">${data.izin}</div>
+          <td style="width: 24%; padding: 8px; border: 1px solid #EBD1B0; background: #FDECD5; border-radius: 4px;">
+            <span style="font-size: 9px; color: #8A4B0E; font-weight: bold;">IZIN</span>
+            <div style="font-size: 18px; color: #8A4B0E; font-weight: bold; margin-top: 2px;">${data.izin}</div>
           </td>
           <td style="width: 1.33%;"></td>
-          <td style="width: 24%; padding: 8px; border: 1px solid #e5e7eb; background: #fef2f2; border-radius: 4px;">
-            <span style="font-size: 10px; color: #991b1b; font-weight: bold;">ALPHA</span>
-            <div style="font-size: 18px; color: #991b1b; font-weight: bold; margin-top: 2px;">${data.alpha}</div>
+          <td style="width: 24%; padding: 8px; border: 1px solid #EBC4C4; background: #FBE4E4; border-radius: 4px;">
+            <span style="font-size: 9px; color: #8C2323; font-weight: bold;">ALPHA</span>
+            <div style="font-size: 18px; color: #8C2323; font-weight: bold; margin-top: 2px;">${data.alpha}</div>
           </td>
           <td style="width: 1.33%;"></td>
-          <td style="width: 24%; padding: 8px; border: 1px solid #e5e7eb; background: #fff7ed; border-radius: 4px;">
-            <span style="font-size: 10px; color: #9a3412; font-weight: bold;">TERLAMBAT</span>
-            <div style="font-size: 18px; color: #9a3412; font-weight: bold; margin-top: 2px;">${data.telat}</div>
+          <td style="width: 24%; padding: 8px; border: 1px solid #ECCBB3; background: #FDE8D8; border-radius: 4px;">
+            <span style="font-size: 9px; color: #9A3D12; font-weight: bold;">TERLAMBAT</span>
+            <div style="font-size: 18px; color: #9A3D12; font-weight: bold; margin-top: 2px;">${data.telat}</div>
           </td>
         </tr>
       </table>
 
-      <h4 style="font-size: 13px; margin-bottom: 6px; color: #102d50;">📌 Detail Seluruh Presensi (Hadir, Izin, Alpha) per Divisi</h4>
-      <div style="margin-bottom: 15px;">${fullTableHtml}</div>
+      <h4 class="pdf-section-title">📌 Detail Seluruh Presensi (Hadir, Izin, Alpha) per Divisi</h4>
+      <div style="margin-bottom: 14px;">${fullTableHtml}</div>
 
-      <h4 style="font-size: 13px; margin-bottom: 6px; color: #102d50;">⏰ Riwayat Tanggal Keterlambatan</h4>
+      <h4 class="pdf-section-title">⏰ Riwayat Tanggal Keterlambatan</h4>
       <div>${telatHtml}</div>
 
-      <div style="margin-top: 20px; text-align: right; font-size: 10px; color: #6b7280;">
+      <div style="margin-top: 18px; text-align: right; font-size: 9.5px; color: #7A5C47;">
         Dicetak secara otomatis pada ${new Date().toLocaleDateString('id-ID')}
       </div>
     </div>
   `;
 
   pdfArea.style.display = 'block';
+  await waitForImages(pdfArea);
 
   const opt = {
-    margin:       [0.3, 0.3, 0.3, 0.3],
-    filename:     `Rekap_Absensi_${namaMhs.replace(/\s+/g, '_')}.pdf`,
-    image:        { type: 'jpeg', quality: 0.98 },
-    html2canvas:  { scale: 2, useCORS: true, scrollY: 0, scrollX: 0 },
-    jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+    margin: [10, 10, 15, 10],
+    filename: `Rekap_Absensi_${namaMhs.replace(/\s+/g, '_')}.pdf`,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, scrollY: 0, scrollX: 0, windowWidth: 960 },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', '.pdf-kop'] }
   };
 
-  html2pdf().set(opt).from(pdfArea).save().then(() => {
-    pdfArea.style.display = 'none';
-    pdfArea.innerHTML = '';
-  }).catch(err => {
+  try {
+    await html2pdf()
+      .set(opt)
+      .from(pdfArea)
+      .toPdf()
+      .get('pdf')
+      .then(pdf => {
+        stampPdfFooter(pdf, 'Rekap Absensi Individual Duta UPZ Universitas Pamulang');
+      })
+      .save();
+  } catch (err) {
     console.error(err);
+  } finally {
     pdfArea.style.display = 'none';
     pdfArea.innerHTML = '';
-  });
+  }
 }
 
 window.addEventListener('load', loadLeaderboard);
